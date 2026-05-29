@@ -1,4 +1,3 @@
-# portfolio
 # Personal Portfolio Website
 
 A clean, modern, and fully responsive personal portfolio website built from scratch. 
