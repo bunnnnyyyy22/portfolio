@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人品牌首頁與作品集</title>
+    <style>
+        /* 基礎設定 */
+        :root {
+            --primary-color: #A38C71;
+            --text-color: #333333;
+            --bg-color: #F9F9F9;
+            --white: #FFFFFF;
+            --overlay: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* 導覽列 */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 漢堡選單 (手機版) */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero 區塊 */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url('banner.jpg');
+            /* 背景圖片 */
+            background-size: cover;
+            background-position: center;
+            margin-top: 60px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #8c765f;
+        }
+
+        /* 共用區塊設定 */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+        }
+
+        /* 關於我與頭像 */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--bg-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* 技能列表 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 作品集 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+
+        .portfolio-img-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background-color: #f0f0f0;
+        }
+
+        .portfolio-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #000;
+            color: #fff;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .portfolio-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* 聯絡方式與連結 */
+        .contact-container {
+            text-align: center;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .links-list {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .links-list a {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .links-list a:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 1rem 0;
+                box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                text-align: center;
+                margin: 0.5rem 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <nav>
+            <div class="logo">MyBrand</div>
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#about">關於我</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#portfolio">作品集</a></li>
+                <li><a href="#contact">聯絡方式</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 首頁 Hero -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p>手工之美，源自匠心</p>
+            <h1>創造獨特的手作體驗</h1>
+            <p>專注於細節，為您帶來獨一無二的作品。</p>
+            <a href="#portfolio" class="btn">立即探索</a>
+        </div>
+    </section>
+
+    <!-- 關於我 -->
+    <section id="about">
+        <h2 class="section-title">關於我</h2>
+        <div class="about-container">
+            <img src="avatar.jpg" alt="個人頭像" class="avatar"
+                onerror="this.src='https://via.placeholder.com/250x250?text=Avatar'">
+            <div class="about-text">
+                <h2>哈囉, 我是蔣幸容</h2>
+                <p>我是一名熱愛手作的創作者，喜歡將日常生活中的靈感轉化為實體的作品，專注於刺繡與飾品設計。</p>
+                <br>
+                <p>我相信每一件手工作品都有其獨特的靈魂，希望能透過我的雙手，傳遞溫暖與美好。除了創作，我也樂於分享我的技藝，希望能讓更多人體驗手作的樂趣。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能列表 -->
+    <section id="skills">
+        <h2 class="section-title">專業技能</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <h3>立體刺繡</h3>
+                <p>擅長動物與植物圖樣</p>
+            </div>
+            <div class="skill-item">
+                <h3>飾品設計</h3>
+                <p>耳環、項鍊設計製作</p>
+            </div>
+            <div class="skill-item">
+                <h3>色彩搭配</h3>
+                <p>營造溫暖舒適的視覺</p>
+            </div>
+            <div class="skill-item">
+                <h3>材質應用</h3>
+                <p>串珠、毛線、布料結合</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="portfolio">
+        <h2 class="section-title">精選作品</h2>
+        <div class="portfolio-grid">
+            <!-- 作品 1 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <div class="tag">最新作品</div>
+                    <img src="project-01.jpg" alt="五芒海韻耳環"
+                        onerror="this.src='https://via.placeholder.com/400x400?text=Project+01'">
+                </div>
+                <div class="portfolio-info">
+                    <h3>五芒海韻耳環</h3>
+                    <p>串珠與編織結合</p>
+                    <a href="https://bunnyy22accessorystore.com/product/starfish_earrings/" class="btn">查看詳情</a>
+                </div>
+            </div>
+            <!-- 作品 2 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="project-02.jpg" alt="霜染枯影耳夾"
+                        onerror="this.src='https://via.placeholder.com/400x400?text=Project+02'">
+                </div>
+                <div class="portfolio-info">
+                    <h3>霜染枯影耳夾</h3>
+                    <p>秋季限定刺繡</p>
+                    <a href="https://bunnyy22accessorystore.com/product/fallenleaves_earrings/" class="btn">查看詳情</a>
+                </div>
+            </div>
+            <!-- 作品 3 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="project-03.jpg" alt="鮮翠酪梨耳飾"
+                        onerror="this.src='https://via.placeholder.com/400x400?text=Project+03'">
+                </div>
+                <div class="portfolio-info">
+                    <h3>鮮翠酪梨耳飾</h3>
+                    <p>可愛造型串珠</p>
+                    <a href="https://bunnyy22accessorystore.com/product/avocado_earrings/" class="btn">查看詳情</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡方式 -->
+    <section id="contact">
+        <h2 class="section-title">聯絡與追蹤</h2>
+        <div class="contact-container">
+            <ul class="links-list">
+                <li><a href="https://www.instagram.com/bunny22_handmade/" target="_blank">Instagram</a></li>
+                <!-- <li><a href="#" target="_blank">Facebook 粉絲專頁</a></li>
+                <li><a href="#" target="_blank">Pinkoi 設計館</a></li>
+                <li><a href="#" target="_blank">線上履歷</a></li> -->
+            </ul>
+            <p>合作邀約請來信：</p>
+            <p style="font-size: 1.2rem; font-weight: bold; margin-top: 1rem; color: var(--primary-color);">
+                f114152153@nkust.edu.tw</p>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>&copy; 2026 MyBrand. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 手機版選單切換
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 點擊選單後自動收合 (手機版)
+        const links = document.querySelectorAll('.nav-links li a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
